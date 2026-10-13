@@ -1,0 +1,32 @@
+{
+  "appId": "com.nearcart.app",
+  "appName": "NearCart",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 2000,
+      "launchAutoHide": true,
+      "backgroundColor": "#0f172a",
+      "androidSplashResourceName": "splash",
+      "showSpinner": false
+    },
+    "Keyboard": {
+      "resize": "body",
+      "style": "dark",
+      "resizeOnFullScreen": true
+    },
+    "StatusBar": {
+      "style": "dark",
+      "backgroundColor": "#0f172a",
+      "overlaysWebView": false
+    },
+    "EdgeToEdge": {
+      "backgroundColor": "#0f172a"
+    }
+  }
+}

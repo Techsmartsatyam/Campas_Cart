@@ -1,5 +1,5 @@
 import React, { lazy, Suspense, useState, useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation, useNavigate } from 'react-router-dom';
 import MainLayout from './layouts/MainLayout';
 import Home from './pages/Home';
 import Login from './pages/Login';
@@ -9,6 +9,7 @@ import Unauthorized from './pages/Unauthorized';
 import NotFound from './pages/NotFound';
 import ProtectedRoute from './components/ProtectedRoute';
 import PublicOnlyRoute from './components/PublicOnlyRoute';
+import { setupAndroidBackButton, removeAndroidBackButton } from './utils/androidBackButton';
 
 // Lazy-loaded routes for performance & bundle splitting
 const ShopDetails = lazy(() => import('./pages/student/ShopDetails'));
@@ -37,7 +38,14 @@ const PageFallback = () => (
  */
 function GlobalRouteLoader({ children }) {
   const location = useLocation();
+  const navigate = useNavigate();
   const [isRouteChanging, setIsRouteChanging] = useState(false);
+
+  // Android back-button: navigate back, or minimize app if at root
+  useEffect(() => {
+    setupAndroidBackButton(() => navigate(-1));
+    return () => removeAndroidBackButton();
+  }, [navigate]);
 
   useEffect(() => {
     // Whenever location (pathname or search query) changes, show loader transition overlay

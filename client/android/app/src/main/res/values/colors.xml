@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- NearCart primary brand colors -->
+    <color name="colorPrimary">#0284c7</color>
+    <color name="colorPrimaryDark">#0f172a</color>
+    <color name="colorAccent">#6366f1</color>
+
+    <!-- Splash / status bar -->
+    <color name="splashBackground">#0f172a</color>
+    <color name="ic_launcher_background">#0f172a</color>
+</resources>

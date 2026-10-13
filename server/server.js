@@ -57,7 +57,9 @@ const allowedOrigins = [
   'http://localhost:5173',
   'http://localhost:3000',
   'http://127.0.0.1:5173',
-  'https://near-cart.pages.dev/',
+  'https://near-cart.pages.dev',
+  // Capacitor 8 Android WebView origin (androidScheme defaults to 'https', hostname to 'localhost')
+  'https://localhost',
   process.env.CLIENT_URL,
 ].filter((v, i, a) => Boolean(v) && a.indexOf(v) === i);
 
